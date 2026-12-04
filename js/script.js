@@ -88,15 +88,31 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   });
 })();
 
-// ---------- "Save me a seat" form (Netlify Forms, submitted without leaving the page) ----------
-(function handleNotifyForm() {
-  const form = document.getElementById("notify-form");
-  const status = document.getElementById("notify-status");
+// ---------- Class cards preselect the form ----------
+(function presetFromCards() {
+  const course = document.getElementById("interested-course");
+  const gift = document.getElementById("interested-giftcard");
+  document.querySelectorAll("[data-course]").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (course) course.value = link.dataset.course;
+    });
+  });
+  document.querySelectorAll("[data-giftcard]").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (gift) gift.checked = true;
+    });
+  });
+})();
+
+// ---------- "I'm Interested" form (Netlify Forms, submitted without leaving the page) ----------
+(function handleInterestedForm() {
+  const form = document.getElementById("interested-form");
+  const status = document.getElementById("interested-status");
   if (!form || !status) return;
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const button = form.querySelector("button");
+    const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
     status.classList.remove("is-error");
     status.textContent = "Sending…";
@@ -111,11 +127,11 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
       if (!response.ok) throw new Error(`Status ${response.status}`);
 
       form.reset();
-      status.textContent = "You're on the list! We'll let you know when class dates go live.";
+      status.textContent = "You're on the list! Check your email for the class waiver. Cleveland will reach out with dates.";
     } catch (error) {
       status.classList.add("is-error");
       status.textContent = "Something went wrong — please try again in a minute.";
-      console.error("Notify form error:", error);
+      console.error("Interested form error:", error);
     } finally {
       button.disabled = false;
     }

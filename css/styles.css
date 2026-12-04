@@ -757,6 +757,133 @@ a:hover {
   color: var(--ink);
 }
 
+.section__intro {
+  max-width: 42rem;
+  margin: 0.5rem auto 0;
+  text-align: center;
+  color: var(--ink-dim);
+  font-size: 1.1rem;
+}
+
+/* Pricing cards */
+.card--price {
+  display: flex;
+  flex-direction: column;
+}
+
+.card--featured {
+  background:
+    linear-gradient(180deg, rgba(229, 148, 0, 0.1), transparent 60%),
+    var(--surface);
+  border-color: rgba(229, 148, 0, 0.45);
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0 0 0.75rem !important;
+}
+
+.price__amount {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--amber-hi);
+}
+
+.price__meta {
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.card__cta {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.card--price > p:last-of-type {
+  margin-bottom: 1.25rem;
+}
+
+/* What you'll learn / who it's for */
+.learn {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-top: 2.5rem;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.learn__title {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+}
+
+.learn__note {
+  margin: 0 0 1rem;
+  color: var(--ink-dim);
+  font-size: 0.95rem;
+}
+
+.learn__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.learn__list li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+.learn__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--amber);
+  transform: rotate(45deg);
+}
+
+.learn__who {
+  padding-left: clamp(0rem, 3vw, 2rem);
+  border-left: 2px solid var(--amber);
+}
+
+.learn__who p {
+  margin: 0.75rem 0 0;
+  color: var(--ink-dim);
+}
+
+@media (max-width: 860px) {
+  .learn {
+    grid-template-columns: 1fr;
+  }
+
+  .learn__who {
+    padding: 1.5rem 0 0;
+    border-left: 0;
+    border-top: 2px solid var(--amber);
+  }
+}
+
 /* Instructor split */
 .split {
   display: grid;
@@ -769,6 +896,23 @@ a:hover {
   width: 100%;
   height: auto;
   filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.5));
+}
+
+.split__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  max-height: 80vh;
+  object-fit: cover;
+  background: #000;
+  border: 2px solid var(--amber);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+.split__text strong {
+  color: var(--ink);
 }
 
 .split__text p {
@@ -802,8 +946,9 @@ a:hover {
     text-align: center;
   }
 
-  .split__emblem {
-    max-width: 240px;
+  .split__emblem,
+  .split__video {
+    max-width: 300px;
     margin: 0 auto;
   }
 
@@ -847,7 +992,50 @@ a:hover {
   gap: 0.75rem;
 }
 
-.notify__form input,
+.field {
+  display: grid;
+  gap: 0.35rem;
+  text-align: left;
+}
+
+.field--wide {
+  grid-column: 1 / -1;
+}
+
+.field__label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.field__label em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--ink-dim);
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  text-align: left;
+  color: var(--ink-dim);
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--amber);
+}
+
+.notify__form textarea {
+  resize: vertical;
+}
+
+.notify__form input:not([type="checkbox"]),
+.notify__form textarea,
 .notify__form select {
   width: 100%;
   min-width: 0;
@@ -860,7 +1048,6 @@ a:hover {
 }
 
 .notify__form select {
-  grid-column: 1 / -1;
   appearance: none;
   background-image: linear-gradient(45deg, transparent 50%, var(--amber) 50%), linear-gradient(135deg, var(--amber) 50%, transparent 50%);
   background-position: calc(100% - 22px) 52%, calc(100% - 16px) 52%;
@@ -872,7 +1059,8 @@ a:hover {
   color: #8a8478;
 }
 
-.notify__form input:focus,
+.notify__form input:not([type="checkbox"]):focus,
+.notify__form textarea:focus,
 .notify__form select:focus {
   outline: none;
   border-color: var(--amber);

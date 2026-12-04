@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!--
+  Source for downloads/automotive-survival-waiver.pdf
+  Text copied from Cleveland's "Comprehensive Business Packet" (Section 2).
+  After editing, regenerate the PDF from the repo root:
+
+    google-chrome --headless --no-pdf-header-footer \
+      --print-to-pdf=downloads/automotive-survival-waiver.pdf tools/waiver.html
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Safety Waiver &amp; Liability Release</title>
+<style>
+  @page { size: letter; margin: 0.45in 0.6in; }
+  body { font: 9pt/1.3 "Helvetica Neue", Arial, sans-serif; color: #111; margin: 0; }
+  header { display: flex; align-items: center; gap: 14px; border-bottom: 3px solid #e59400; padding-bottom: 10px; margin-bottom: 14px; }
+  header img { width: 58px; height: auto; }
+  header .brand { font-weight: 800; font-size: 15pt; letter-spacing: .02em; text-transform: uppercase; }
+  header .sub { font-size: 9pt; color: #555; }
+  h1 { font-size: 12.5pt; margin: 0 0 2px; text-transform: uppercase; }
+  h2 { font-size: 10.5pt; margin: 0 0 12px; font-weight: 600; color: #444; }
+  ol { margin: 0; padding-left: 1.3em; }
+  li { margin-bottom: 4px; text-align: justify; }
+  li b { text-transform: uppercase; }
+  .certify { margin: 10px 0 8px; padding: 6px 9px; border: 1.5px solid #111; font-weight: 700; font-size: 9.5pt; text-transform: uppercase; }
+  .sig { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; }
+  .sig div { border-top: 1px solid #111; padding-top: 3px; font-size: 9pt; color: #333; margin-top: 16px; }
+  .sig .wide { grid-column: 1 / -1; }
+  footer { margin-top: 12px; font-size: 8.5pt; color: #666; text-align: center; }
+</style>
+</head>
+<body>
+  <header>
+    <img src="../images/brand/mark.svg" alt="">
+    <div>
+      <div class="brand">Guide to Automotive Survival</div>
+      <div class="sub">Know Your Car LLC / DBA Automotive Survival ATX &middot; 4424 Brandt Rd, Austin, TX 78744</div>
+    </div>
+  </header>
+
+  <h1>Student Safety Waiver &amp; Liability Release</h1>
+  <h2>Accident Waiver, Release of Liability, and Indemnity Agreement</h2>
+
+  <ol>
+    <li><b>Participation Risk Acknowledgment:</b> I explicitly acknowledge that I am voluntarily enrolling in an automotive maintenance training class hosted by Know Your Car LLC / DBA Automotive Survival ATX (hereafter referred to as "The Company"). I understand that hands-on automotive repair involves inherent risks, including but not limited to: the lifting of heavy multi-ton vehicles, the use of mechanical jacks and jack stands, handling pressurized components, operating heavy tools, working around high-temperature fluids (engine oil), handling chemical automotive fluids, and dealing with electrical systems (spark plugs). These activities carry the risk of serious property damage, severe bodily injury, burns, crushing injuries, or permanent disability.</li>
+    <li><b>Assumption of Risk:</b> I knowingly, freely, and voluntarily assume all risks, both known and unknown, associated with my participation in this class. I assume full financial and legal responsibility for my safety, my actions, and any injuries or damage resulting from my participation.</li>
+    <li><b>Compliance with Safety Protocols:</b> I agree to strictly adhere to all verbal and written safety instructions provided by the instructor. This includes, but is not limited to: wearing mandatory safety eyewear, wearing appropriate closed-toe footwear, securing loose hair/clothing, and operating lifting equipment (jacks/stands) strictly according to structural directives. I understand that the instructor reserves the right to immediately terminate my participation without a refund if I behave in an unsafe, reckless, or negligent manner.</li>
+    <li><b>Release and Waiver of Liability:</b> I, on behalf of myself, my heirs, executors, administrators, and assigns, hereby release, waive, forever discharge, and hold harmless Know Your Car LLC / DBA Automotive Survival ATX, its solo owner, independent contractors, instructors, and the landlord/owners of the leased premises from any and all liability, claims, demands, actions, or causes of action arising out of any damage, loss, injury, or death that may occur to me or my property while on the premises or participating in instruction, whether caused by the active or passive negligence of the releasees or otherwise.</li>
+    <li><b>Medical Waiver:</b> I certify that I have adequate health, disability, and/or accident insurance to cover any medical expenses or injuries I may sustain while participating in this class. I acknowledge that The Company does not provide direct health or medical coverage for participants. In the event of a medical emergency, I authorize the instructor to seek reasonable emergency medical care or transport at my sole expense.</li>
+    <li><b>Indemnification:</b> I agree to indemnify, defend, and hold harmless the releasees from any and all claims, actions, suits, procedures, costs, expenses, damages, and liabilities, including attorney&rsquo;s fees, brought as a result of my involvement in the training course, or brought by third parties due to my actions during the course.</li>
+    <li><b>Photo, Video, and Media Release:</b> I hereby grant Know Your Car LLC / DBA Automotive Survival ATX the absolute, irrevocable, and unrestricted right and permission to take, use, reuse, publish, and republish photographic portraits, pictures, digital images, or videotapes of me, or in which I may be included, taken during my participation in the training class. I understand and agree that these materials may be used for educational, promotional, social media, website, or marketing purposes. I waive any right to inspect or approve the finished product, copy, or media material that may be used in connection with my likeness. I explicitly waive any claims to financial compensation or royalties arising from the use of these promotional materials and release The Company from any liability connected with the publication or distribution of such media.</li>
+  </ol>
+
+  <p class="certify">By signing below, I certify that I am at least 18 years of age, have carefully read this agreement, fully understand its terms, understand that I am giving up substantial legal rights, and sign it freely and voluntarily.</p>
+
+  <div class="sig">
+    <div class="wide">Participant Printed Name</div>
+    <div>Participant Signature</div>
+    <div>Date (MM / DD / YYYY)</div>
+    <div>Emergency Contact Name</div>
+    <div>Emergency Contact Phone</div>
+  </div>
+
+  <footer>Please print, sign, and bring this form to class. Printed copies are also available at the shop.</footer>
+</body>
+</html>
