@@ -52,7 +52,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul>
           <li><a href="#classes">Classes</a></li>
-          <li><a href="#instructor">Instructor</a></li>
+          <li><a href="#instructor">Meet Your Instructor</a></li>
           <li><a href="#visit">Visit</a></li>
           <li><a href="#interested">Gift Cards</a></li>
         </ul>
@@ -108,7 +108,7 @@
       <div class="container">
         <p class="eyebrow">Single-day &middot; hands-on &middot; affordable</p>
         <h2 class="section__title" id="classes-title">Pick Your Class</h2>
-        <p class="section__intro">An old automotive shop turned hands-on classroom. You don't have to become a mechanic to become a more knowledgeable vehicle owner.</p>
+        <p class="section__intro">An old automotive shop turned hands-on classroom for everyday drivers.</p>
 
         <ul class="cards">
           <li class="card card--price">
@@ -116,8 +116,8 @@
               <svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="16"/><path d="M24 17v9l6 4"/><path d="M19 5h10"/></svg>
             </div>
             <h3>Half-Day Course</h3>
-            <p class="price"><span class="price__amount">$89</span> <span class="price__meta">3–4 hours</span></p>
-            <p>The essentials: tires, batteries, bulbs, wipers, and knowing what your dashboard is telling you.</p>
+            <p class="price"><span class="price__amount">$89</span> <span class="price__meta">~3 hours</span></p>
+            <p><strong>The essentials:</strong> learn how to change a tire, battery checks and replacement, windshield wiper replacement, headlight and taillight bulb replacement, your dashboard warning lights, and the do's and don'ts of emergency situations.</p>
             <a class="btn btn--pill btn--ghost card__cta" href="#interested" data-course="half-day">I'm Interested</a>
           </li>
           <li class="card card--price card--featured">
@@ -135,8 +135,8 @@
             </div>
             <h3>Gift a Class</h3>
             <p class="price"><span class="price__meta">Gift cards</span></p>
-            <p>Know a new driver, a college kid, or someone who's always calling for a jump? Give them a class.</p>
-            <a class="btn btn--pill btn--ghost card__cta" href="#interested" data-giftcard>Ask About Gift Cards</a>
+            <p>Know a new driver, a college kid, or someone who's always calling for a jump? Give them the gift of confidence behind the wheel with hands-on automotive skills that last a lifetime. <strong>Give the gift of Automotive Survival.</strong></p>
+            <a class="btn btn--pill btn--ghost card__cta" href="#interested" data-giftcard>Purchase a Gift Card</a>
           </li>
         </ul>
 
@@ -161,8 +161,10 @@
           </div>
           <div class="learn__who">
             <h3 class="learn__title">Who It's For</h3>
-            <p>Teenagers, first-time drivers, parents, working adults, aspiring DIYers, and anyone who's ever felt intimidated working on their own vehicle.</p>
-            <p>The goal: be more self-sufficient, skip unnecessary repair bills, and feel confident behind the wheel.</p>
+            <p>Teenagers, first-time drivers, college students, parents, working adults, aspiring DIYers, and anyone who's ever felt intimidated by working on their own vehicle.</p>
+            <p>Whether you've never picked up a wrench or simply want to better understand your vehicle, our hands-on classes are designed for you. No prior automotive experience necessary.</p>
+            <p><strong>The goal:</strong> become more self-sufficient, avoid unnecessary repair bills, be prepared for roadside emergencies, and feel more confident both behind the wheel and under the hood.</p>
+            <p class="learn__tagline">You don't have to be a mechanic to be a knowledgeable vehicle owner.</p>
           </div>
         </div>
       </div>
@@ -176,11 +178,12 @@
           <source src="video/meet-cleveland.mp4" type="video/mp4">
         </video>
         <div class="split__text">
-          <p class="eyebrow">Your instructor</p>
-          <h2 class="section__title" id="instructor-title">Taught by Cleveland Shinn</h2>
-          <p class="lead">of <strong>Oddball Kustom Garage</strong> in South Austin.</p>
-          <p>With <strong>20+ years as a mechanic</strong>, Cleveland has kept Austin's daily drivers, classics, and one-of-a-kind builds on the road. Now he's teaching what he knows, so you're never at the mercy of a breakdown.</p>
-          <p>His goal is simple: bridge the gap between owning a vehicle and actually understanding it.</p>
+          <p class="eyebrow">Meet your instructor</p>
+          <h2 class="section__title" id="instructor-title">Cleveland Shinn</h2>
+          <p class="lead">Owner of <strong>Oddball Kustom Garage</strong> in South Austin, Texas</p>
+          <p>With <strong>over 20 years of experience as a mechanic</strong>, Cleveland has kept Austin's daily drivers, classic cars, and one-of-a-kind custom builds on the road. Now he's sharing his knowledge and hands-on experience to help everyday drivers become more confident, capable, and self-sufficient.</p>
+          <p>His mission is simple: to bridge the gap between owning a vehicle and actually understanding it.</p>
+          <p>Through Automotive Survival, he's making automotive education approachable, practical, and accessible to everyone, regardless of age or experience.</p>
           <p class="split__links">
             <a href="https://www.tiktok.com/@oddballkustomgarage" target="_blank" rel="noopener">TikTok</a>
             <span aria-hidden="true">&middot;</span>
@@ -242,34 +245,40 @@
               <span class="field__label">Email</span>
               <input type="email" name="email" autocomplete="email" required>
             </label>
-            <label class="field">
+            <label class="field field--wide">
               <span class="field__label">Phone <em>(optional)</em></span>
               <input type="tel" name="phone" autocomplete="tel">
             </label>
-            <label class="field">
-              <span class="field__label">Class</span>
-              <select name="course" id="interested-course">
-                <option value="half-day">Half-Day Course · $89</option>
-                <option value="full-day">Full-Day Course · $199.99</option>
-                <option value="not-sure">Not sure yet</option>
-                <option value="gift-card-only">Just a gift card</option>
+            <label class="field field--wide">
+              <span class="field__label">Which class are you interested in?</span>
+              <select name="course" id="interested-course" required>
+                <option value="" disabled selected>Choose one…</option>
+                <option value="half-day">Half-Day Class — ~3 Hours</option>
+                <option value="full-day">Full-Day Class — 6–8 Hours</option>
+                <option value="parent-teen">Parent &amp; Teen Package</option>
+                <option value="private-group">Private Group Experience</option>
+                <option value="not-sure">Not sure yet — I'd like more information</option>
               </select>
             </label>
             <label class="field field--wide">
               <span class="field__label">What's one thing you wish someone had taught you about cars? <em>(optional)</em></span>
-              <textarea name="question" rows="3"></textarea>
+              <textarea name="question" rows="3" placeholder="Tell us what you'd love to learn…"></textarea>
             </label>
 
             <label class="check field--wide">
               <input type="checkbox" name="gift_card" value="yes" id="interested-giftcard">
-              <span>I'm interested in a gift card</span>
+              <span>I'm interested in purchasing a gift card for someone.</span>
             </label>
             <label class="check field--wide">
               <input type="checkbox" name="waiver_acknowledged" value="yes" required>
-              <span>I understand a signed <a href="downloads/automotive-survival-waiver.pdf" target="_blank" rel="noopener">liability &amp; media waiver</a> is required before class. We'll email you a copy.</span>
+              <span>I understand that a <a href="downloads/automotive-survival-waiver.pdf" target="_blank" rel="noopener">liability waiver</a> must be signed prior to participating in any hands-on class. We'll email you a copy.</span>
+            </label>
+            <label class="check field--wide">
+              <input type="checkbox" name="updates" value="yes">
+              <span>I'm interested in receiving updates about upcoming classes and special events. <em>(Optional)</em></span>
             </label>
 
-            <button type="submit" class="btn btn--pill btn--amber">Count Me In</button>
+            <button type="submit" class="btn btn--pill btn--amber">Count Me In!</button>
           </form>
           <p class="notify__status" id="interested-status" role="status" aria-live="polite"></p>
         </div>

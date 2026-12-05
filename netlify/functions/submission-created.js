@@ -15,23 +15,26 @@ const escapeHtml = (value = "") =>
   String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 const COURSE_LABELS = {
-  "half-day": "Half-Day Course (3–4 hours, $89)",
-  "full-day": "Full-Day Course (6–8 hours, $199.99)",
-  "not-sure": "Not sure yet",
-  "gift-card-only": "A gift card",
+  "half-day": "Half-Day Class (~3 hours, $89)",
+  "full-day": "Full-Day Class (6–8 hours, $199.99)",
+  "parent-teen": "Parent &amp; Teen Package",
+  "private-group": "Private Group Experience",
+  "not-sure": "Not sure yet: more information",
 };
 
-function buildEmail({ name, course }) {
+function buildEmail({ name, course, gift_card }) {
   const first = escapeHtml(String(name || "").trim().split(/\s+/)[0] || "there");
   const courseLine = COURSE_LABELS[course] ? `<p><strong>You told us you're interested in:</strong> ${COURSE_LABELS[course]}</p>` : "";
+  const giftLine = gift_card === "yes" ? "<p>You also asked about a gift card. Cleveland will follow up with the details.</p>" : "";
 
   return `
   <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#111;max-width:600px">
     <p>Hi ${first},</p>
     <p>Thanks for your interest in the <strong>Guide to Automotive Survival</strong>! Cleveland will reach out soon with upcoming class dates.</p>
     ${courseLine}
+    ${giftLine}
     <h3 style="margin:24px 0 8px">📝 Your safety waiver</h3>
-    <p>Our liability &amp; media waiver is attached. Every student needs a signed copy before class. Please print, read, and sign it ahead of time to speed up check-in. (We'll also have printed copies at the shop.)</p>
+    <p>Our liability waiver is attached. Every student needs a signed copy before class. Please print, read, and sign it ahead of time to speed up check-in. (We'll also have printed copies at the shop.)</p>
     <h3 style="margin:24px 0 8px">🥾 Dress code (strictly enforced)</h3>
     <ul>
       <li><strong>Footwear:</strong> closed-toe shoes with good traction (boots or sturdy sneakers). No sandals, slides, heels, or canvas mesh shoes.</li>

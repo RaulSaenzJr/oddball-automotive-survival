@@ -872,6 +872,23 @@ a:hover {
   color: var(--ink-dim);
 }
 
+.learn__who strong {
+  color: var(--ink);
+}
+
+.learn__tagline {
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: var(--amber-hi) !important;
+}
+
+.check em {
+  font-style: normal;
+  opacity: 0.75;
+}
+
 @media (max-width: 860px) {
   .learn {
     grid-template-columns: 1fr;
