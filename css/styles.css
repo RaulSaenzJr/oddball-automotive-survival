@@ -638,7 +638,7 @@ a:hover {
 /* ---------- Reviews ---------- */
 .reviews {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(4, 1fr); /* 4 reviews: always full rows (4 → 2 → 1) */
   gap: 1.25rem;
   margin: 2rem 0 0;
   padding: 0;
@@ -694,8 +694,19 @@ a:hover {
 }
 
 .review__name span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.9rem;
   color: var(--ink-dim);
   font-weight: 500;
+}
+
+@media (max-width: 1100px) {
+  .reviews { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .reviews { grid-template-columns: 1fr; }
 }
 
 /* Cards */
